@@ -108,7 +108,7 @@ def fetch_daily_papers(**context):
         # Calculate date range (yesterday - execution_date - 1)
         execution_date = context["ds"]  # YYYY-MM-DD format
         execution_dt = datetime.strptime(execution_date, "%Y-%m-%d")
-        target_dt = execution_dt - timedelta(days=1)  # Get papers from day before
+        target_dt = execution_dt - timedelta(days=10)  # Get papers from day before
         target_date = target_dt.strftime("%Y%m%d")
 
         logger.info(f"Fetching papers for date: {target_date}")
@@ -117,7 +117,7 @@ def fetch_daily_papers(**context):
         results = asyncio.run(
             run_paper_ingestion_pipeline(
                 target_date=target_date,
-                max_results=10,
+                max_results=12,
                 process_pdfs=True,
             )
         )
