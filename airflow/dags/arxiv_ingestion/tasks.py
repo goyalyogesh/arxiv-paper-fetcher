@@ -116,13 +116,13 @@ def fetch_daily_papers(**context):
     try:
         execution_date = context["ds"]
         execution_dt = datetime.strptime(execution_date, "%Y-%m-%d")
-        target_dt = execution_dt - timedelta(days=1)
+        target_dt = execution_dt - timedelta(days=10)
         target_date = target_dt.strftime("%Y%m%d")
         logger.info(f"Fetching papers for date: {target_date}")
         results = asyncio.run(
             run_paper_ingestion_pipeline(
                 target_date=target_date,
-                max_results=None,
+                max_results=12,
                 process_pdfs=True,
                 index_to_opensearch=False,  # Changed: Don't index here, leave it for dedicated task
             )
